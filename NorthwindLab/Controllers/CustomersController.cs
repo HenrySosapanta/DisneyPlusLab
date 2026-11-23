@@ -23,9 +23,13 @@ namespace NorthwindLab.Controllers
         public async Task<IActionResult> Index()
         {
             //return View(await _context.Customers.ToListAsync());
-            var clientes = _context.Customers.Where(c => c.Country == "Germany" || c.Country == "France");
+        var clientes = _context.Customers
+        .Where(c => c.ContactTitle.Contains("Sales") && c.Region == "SP")
+        .OrderBy(c => c.Country)
+        .ThenBy(c => c.City)
+        .ThenBy(c => c.CompanyName);
 
-            return View(await clientes.ToListAsync());
+        return View(await clientes.ToListAsync());
         }
 
         
