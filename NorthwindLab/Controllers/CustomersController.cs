@@ -22,17 +22,30 @@ namespace NorthwindLab.Controllers
         // GET: Customers
         public async Task<IActionResult> Index()
         {
-            //return View(await _context.Customers.ToListAsync());
-        var clientes = _context.Customers
-        .Where(c => c.ContactTitle.Contains("Sales") && c.Region == "SP")
-        .OrderBy(c => c.Country)
-        .ThenBy(c => c.City)
-        .ThenBy(c => c.CompanyName);
+            /*int pagina = 3;
+            int tamanoPagina = 8;
 
-        return View(await clientes.ToListAsync());
+            var clientes = _context.Customers
+                .OrderBy(c => c.CustomerId)
+                .Skip((pagina - 1) * tamanoPagina)
+                .Take(tamanoPagina);
+
+            return View(await clientes.ToListAsync());*/
+
+            int totalClientesSP = await _context.Customers.CountAsync(c => c.Region == "SP");
+            ViewBag.TotalClientesSP = totalClientesSP;
+            ViewBag.ExistenClientesSP = totalClientesSP > 0;
+           // ViewBag.TotalClientes = await _context.Customers.CountAsync();
+            var clientes = _context.Customers
+                .Where(c => (c.Country == "Germany" || c.Country == "France")
+                    && c.CompanyName.StartsWith("A"))
+                .OrderBy(c => c.Country)
+                .ThenBy(c => c.City)
+                .ThenByDescending(c => c.CompanyName)
+                .Take(10);
+
+            return View(await clientes.ToListAsync());
         }
-
-        
 
         // GET: Customers/Details/5
         public async Task<IActionResult> Details(string id)

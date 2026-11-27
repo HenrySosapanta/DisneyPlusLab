@@ -1,15 +1,14 @@
 @model IEnumerable<NorthwindLab.Models.Customer>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Clientes";
 }
 
-<h1>Index</h1>
+<div class="page-heading"><div><h1>Clientes</h1><p>Compañías, contactos y ubicaciones en un solo lugar.</p></div><a class="btn btn-primary" asp-action="Create">Nuevo cliente</a></div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
+<div class="stat-strip"><div class="stat-card"><span>Clientes en la región SP</span><strong>@ViewBag.TotalClientesSP</strong></div><div class="stat-card"><span>¿Hay clientes en SP?</span><strong>@(ViewBag.ExistenClientesSP ? "Sí" : "No")</strong></div></div>
+
+<div class="table-responsive" role="region" aria-label="Listado de clientes" tabindex="0"><table class="table">
     <thead>
         <tr>
             <th>
@@ -42,7 +41,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.Fax)
             </th>
-            <th></th>
+            <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
@@ -79,11 +78,11 @@
                 @Html.DisplayFor(modelItem => item.Fax)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.CustomerId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.CustomerId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.CustomerId">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.CustomerId">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.CustomerId">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.CustomerId">Eliminar</a>
             </td>
         </tr>
 }
     </tbody>
-</table>
+</table></div>

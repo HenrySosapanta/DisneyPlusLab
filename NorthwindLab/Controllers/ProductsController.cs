@@ -22,8 +22,15 @@ namespace NorthwindLab.Controllers
         // GET: Products
         public async Task<IActionResult> Index()
         {
-            var northwindContext = _context.Products.Include(p => p.Category).Include(p => p.Supplier);
-            return View(await northwindContext.ToListAsync());
+            var resultado = await _context.Products
+                .Where(p =>
+                    EF.Functions.ILike(p.ProductName, "%choco%") &&
+                    EF.Functions.ILike(p.Category!.Description!, "%sweet%"))
+                .OrderBy(p => p.Category!.CategoryName)
+                .ThenByDescending(p => p.UnitPrice)
+                .ToListAsync();
+
+            return View(resultado);
         }
 
         // GET: Products/Details/5
