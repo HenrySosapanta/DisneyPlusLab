@@ -3,7 +3,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const path=require('path');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const code=s=>'<pre><code>'+esc(s).replace(/\b(public|async|await|var|int|return|if|new|private)\b/g,'<span class="kw">$1</span>')+'</code></pre>';
-const repo='https://github.com/brigitterodriguezp/NorthwindIntegral';
+const repo='https://github.com/HenryPaul11/NorthwindLab';
 const figure=(n,file,title,width='100%')=>`<figure><img src="evidence/${file}.png" style="width:${width}"><figcaption>Figura ${n}. ${title}.</figcaption></figure>`;
 const counts=JSON.parse(fs.readFileSync('docs/database-counts.json','utf8').replace(/^\uFEFF/,''));
 const modules=JSON.parse(fs.readFileSync('docs/modules.json','utf8').replace(/^\uFEFF/,''));
@@ -82,10 +82,10 @@ page('Reflexión sobre las decisiones y conclusiones',`
 <h2>7 Dificultad principal y mejoras</h2><p>La dificultad técnica más relevante observada fue convertir la relación empleado-territorio en un módulo completo manteniendo su clave compuesta. La primera prueba reveló que el mapeo seguía configurado como entidad compartida; se corrigió el uso de la sobrecarga tipada y se verificaron creación, cambio de asignación y eliminación.</p><p>En una nueva implementación se separarían las validaciones del código regenerado, se añadirían filtros y búsqueda remota de FK, autenticación por roles y pruebas automatizadas de concurrencia. Esta respuesta describe lo observado en el desarrollo y debe adaptarse a la reflexión personal del estudiante.</p>
 <h2>Conclusiones</h2><p>La aplicación cubre las doce tablas de la versión Northwind disponible, conserva sus claves y relaciones y ofrece sesenta vistas CRUD. Los listados recuperan cinco filas por página y los indicadores muestran el total real. El respaldo SQL, README y pruebas permiten repetir la configuración local.</p><p>La compilación conserva dos advertencias NU1901 de gravedad baja en dependencias transitivas de herramientas de generación. No se realizaron pruebas de carga ni una auditoría de seguridad para exposición pública de la aplicación; la publicación de GitHub corresponde al código fuente del laboratorio.</p>`);
 const github=JSON.parse(fs.readFileSync('docs/github-verification.json','utf8').replace(/^\uFEFF/,''));
-const githubImage='<p class="caption">Tabla 3. Historial publicado verificado mediante la API pública.</p><table><thead><tr><th>Commit</th><th>Etapa realizada</th></tr></thead><tbody>'+github.commits.slice().reverse().map(c=>`<tr><td><a href="${c.url}">${c.sha.slice(0,7)}</a></td><td>${esc(c.message)}</td></tr>`).join('')+'</tbody></table><p>La consulta a la API se realizó sin credenciales y confirmó acceso público. El registro está en <code>docs/github-verification.json</code>. Falta la captura visual de la página de GitHub: el sitio devolvió HTTP 429 y el control del navegador se detuvo al no poder verificar la URL de la ventana.</p>';
+const githubImage='<p class="caption">Tabla 3. Historial publicado verificado mediante la API pública.</p><table><thead><tr><th>Commit</th><th>Etapa realizada</th></tr></thead><tbody>'+github.commits.slice().reverse().map(c=>`<tr><td><a href="${c.url}">${c.sha.slice(0,7)}</a></td><td>${esc(c.message)}</td></tr>`).join('')+'</tbody></table><p>La consulta a la API se realizó sin credenciales y confirmó acceso público. El registro está en <code>docs/github-verification.json</code>. Falta la captura visual de la página de GitHub: el sitio devolvió HTTP 429.</p>';
 page('Publicación del proyecto',`
 <p><a href="${repo}">${repo}</a></p><p>Se publicó un repositorio nuevo con cinco etapas reales: configuración, esquema, CRUD, panel y verificación. Se trasladaron las instantáneas de esas etapas para excluir el historial anterior de DisneyPlusLab, que contenía configuración local. No se atribuyen fechas históricas inventadas a estos commits.</p>
-<figure><div style="height:83mm;overflow:hidden"><img src="evidence/10-repository.png" style="width:100%"></div><figcaption>Figura 9. Vista superior del repositorio sin sesión, con visibilidad pública y cinco commits.</figcaption></figure>
+<figure><div style="height:83mm;overflow:hidden"><img src="evidence/10-repository.png" style="width:100%"></div><figcaption>Figura 9. Vista superior del repositorio sin sesión, con visibilidad pública y seis commits.</figcaption></figure>
 ${githubImage.replace('Falta la captura visual de la página de GitHub:', 'Falta la captura de la página detallada de commits:')}
 `);
 page('Referencias y preparación de la entrega',`
@@ -100,6 +100,8 @@ const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>In
 </style></head><body>${sections.join('')}</body></html>`;
 fs.writeFileSync('docs/Informe_Northwind.html',html);
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});const tab=await browser.newPage();await tab.goto('file:///'+path.resolve('docs/Informe_Northwind.html').replace(/\\/g,'/'));await tab.evaluate(()=>document.fonts.ready);const overflow=await tab.locator('.page').evaluateAll(pages=>pages.map((p,i)=>({page:i+1,overflow:p.scrollHeight-p.clientHeight})));console.log(JSON.stringify(overflow));await tab.pdf({path:'docs/Informe_Northwind.pdf',printBackground:true,preferCSSPageSize:true});await browser.close()})().catch(e=>{console.error(e);process.exitCode=1});
+
+
 
 
 

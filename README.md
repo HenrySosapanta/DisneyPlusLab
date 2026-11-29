@@ -1,8 +1,8 @@
-# Northwind Integral
+﻿# Northwind Integral
 
 Aplicación académica ASP.NET Core MVC, EF Core 10 y PostgreSQL, construida sobre la base Northwind existente mediante Database First.
 
-Repositorio: https://github.com/brigitterodriguezp/NorthwindIntegral
+Repositorio: https://github.com/HenryPaul11/NorthwindLab
 
 ## Requisitos
 
@@ -15,8 +15,8 @@ Repositorio: https://github.com/brigitterodriguezp/NorthwindIntegral
 El respaldo `database/northwind.sql` corresponde a las **12 tablas reales de la base utilizada**, incluidas sus relaciones, datos y secuencias. No contiene usuarios ni contraseñas de PostgreSQL. Es un volcado de datos académicos Northwind; no se debe sustituir por datos personales de producción para publicarlo.
 
 ```powershell
-git clone https://github.com/brigitterodriguezp/NorthwindIntegral.git
-cd NorthwindIntegral
+git clone https://github.com/HenryPaul11/NorthwindLab.git
+cd NorthwindLab
 createdb -h localhost -U postgres northwind_integral
 psql -h localhost -U postgres -d northwind_integral -v ON_ERROR_STOP=1 -f database/northwind.sql
 ```
@@ -122,4 +122,6 @@ La compilación informa dos advertencias NU1901 de gravedad baja en dependencias
 - [Paginación en EF Core](https://learn.microsoft.com/en-us/ef/core/querying/pagination)
 - [Generador ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/tools/dotnet-aspnet-codegenerator?view=aspnetcore-10.0)
 
-Para completar la portada puedes editar docs/Informe_Northwind.html en un editor de texto y abrirlo en el navegador. Al imprimir, usa A4, escala 100 %, sin m�rgenes adicionales ni encabezados del navegador y con gr�ficos de fondo. El archivo scripts/build-report.cjs reproduce el informe inicial usando Node.js, Playwright y Microsoft Edge; no lo ejecutes despu�s de editar manualmente el HTML sin trasladar tambi�n los cambios al script.
+Para completar la portada puedes editar docs/Informe_Northwind.html en un editor de texto y abrirlo en el navegador. Al imprimir, usa A4, escala 100 %, sin m�rgenes adicionales ni encabezados del navegador y con gr�ficos de fondo. El archivo scripts/build-report.cjs reproduce el informe inicial usando Node.js, Playwright y Microsoft Edge; no lo ejecutes despu�s de editar manualmente el HTML sin trasladar tambi�n los cambios al script.
+
+
