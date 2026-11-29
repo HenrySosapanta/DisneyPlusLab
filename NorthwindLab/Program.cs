@@ -3,12 +3,12 @@ using NorthwindLab.Data;
 
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true).AddEnvironmentVariables();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// MVC
-builder.Services.AddControllersWithViews();
+
 
 // Database First: DbContext generado desde Northwind
 builder.Services.AddDbContext<NorthwindContext>(options =>
@@ -41,3 +41,4 @@ app.MapControllerRoute(
 
 
 app.Run();
+
