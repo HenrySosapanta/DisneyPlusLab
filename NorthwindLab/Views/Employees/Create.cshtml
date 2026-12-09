@@ -1,4 +1,4 @@
-﻿@model NorthwindLab.Models.Employee
+@model NorthwindLab.Models.Employee
 @{ ViewData["Title"] = "Crear Empleados"; }
 <h1>Crear Empleados</h1>
 <form asp-action="Create" asp-route-EmployeeId="@Model.EmployeeId" method="post"><div asp-validation-summary="All" class="text-danger" role="alert"></div>
@@ -17,7 +17,7 @@
 <div class="col-md-6 mb-3"><label class="form-label" asp-for="Extension"></label><input class="form-control" asp-for="Extension" /><span class="text-danger" asp-validation-for="Extension"></span></div>
 <div class="col-md-6 mb-3"><label class="form-label" asp-for="Photo"></label><input class="form-control" asp-for="Photo" value="@Convert.ToBase64String(Model.Photo ?? Array.Empty<byte>())" /><small>Contenido binario en Base64; vacío si no corresponde.</small><span class="text-danger" asp-validation-for="Photo"></span></div>
 <div class="col-md-6 mb-3"><label class="form-label" asp-for="Notes"></label><input class="form-control" asp-for="Notes" /><span class="text-danger" asp-validation-for="Notes"></span></div>
-<div class="col-md-6 mb-3"><label class="form-label" asp-for="ReportsTo"></label><select class="form-select" asp-for="ReportsTo" asp-items="ViewBag.ReportsTo"><option value="">Seleccionar</option></select><span class="text-danger" asp-validation-for="ReportsTo"></span></div>
+<div class="col-md-6 mb-3"><label class="form-label" asp-for="ReportsTo"></label><select class="form-select" asp-for="ReportsTo" asp-items='@(ViewData["ReportsTo"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)'><option value="">Seleccionar</option></select><span class="text-danger" asp-validation-for="ReportsTo"></span></div>
 <div class="col-md-6 mb-3"><label class="form-label" asp-for="PhotoPath"></label><input class="form-control" asp-for="PhotoPath" /><span class="text-danger" asp-validation-for="PhotoPath"></span></div></div>
 <button class="btn btn-primary" type="submit">Guardar</button> <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a></form>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

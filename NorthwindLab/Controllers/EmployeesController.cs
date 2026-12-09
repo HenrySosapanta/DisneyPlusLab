@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
@@ -14,13 +14,9 @@ public class EmployeesController(NorthwindContext context) : CrudController
         ViewData["ReportsTo"] = new SelectList(await _context.Employees.AsNoTracking().OrderBy(x => x.EmployeeId).ToListAsync(), "EmployeeId", "LastName", row?.ReportsTo);
         await Task.CompletedTask;
     }
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index()
     {
-        var total = await _context.Employees.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / 5.0));
-        page = Math.Clamp(page, 1, pages);
-        ViewBag.Total = total; ViewBag.Page = page; ViewBag.Pages = pages;
-        return View(await Query().AsNoTracking().OrderBy(x => x.EmployeeId).Skip((page - 1) * 5).Take(5).ToListAsync());
+        return View(await Query().AsNoTracking().OrderBy(x => x.EmployeeId).ToListAsync());
     }
     public async Task<IActionResult> Details(short EmployeeId)
     {

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
@@ -14,13 +14,9 @@ public class CategoriesController(NorthwindContext context) : CrudController
         
         await Task.CompletedTask;
     }
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index()
     {
-        var total = await _context.Categories.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / 5.0));
-        page = Math.Clamp(page, 1, pages);
-        ViewBag.Total = total; ViewBag.Page = page; ViewBag.Pages = pages;
-        return View(await Query().AsNoTracking().OrderBy(x => x.CategoryId).Skip((page - 1) * 5).Take(5).ToListAsync());
+        return View(await Query().AsNoTracking().OrderBy(x => x.CategoryId).ToListAsync());
     }
     public async Task<IActionResult> Details(short CategoryId)
     {

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<NorthwindLab.Models.Order>
+@model IEnumerable<NorthwindLab.Models.Order>
 @{ ViewData["Title"] = "Pedidos"; }
 <div class="page-heading"><h1>Pedidos</h1><a class="btn btn-primary" asp-action="Create">Crear registro</a></div>
 <div class="table-responsive"><table class="table table-striped"><thead><tr><th>@Html.DisplayNameFor(x => x.OrderId)</th>
@@ -30,6 +30,5 @@
 <td>@Html.DisplayFor(x => item.ShipPostalCode)</td>
 <td>@Html.DisplayFor(x => item.ShipCountry)</td><td class="text-nowrap"><a asp-action="Details" asp-route-OrderId="@item.OrderId">Detalles</a> · <a asp-action="Edit" asp-route-OrderId="@item.OrderId">Editar</a> · <a asp-action="Delete" asp-route-OrderId="@item.OrderId">Eliminar</a></td></tr>}</tbody></table></div>
 @if(!Model.Any()){<p>No hay registros. Puedes crear el primero.</p>}
-<partial name="_Pagination" />
 
 

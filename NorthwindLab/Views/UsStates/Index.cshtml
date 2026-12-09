@@ -1,4 +1,4 @@
-﻿@model IEnumerable<NorthwindLab.Models.UsState>
+@model IEnumerable<NorthwindLab.Models.UsState>
 @{ ViewData["Title"] = "Estados"; }
 <div class="page-heading"><h1>Estados</h1><a class="btn btn-primary" asp-action="Create">Crear registro</a></div>
 <div class="table-responsive"><table class="table table-striped"><thead><tr><th>@Html.DisplayNameFor(x => x.StateId)</th>
@@ -10,6 +10,5 @@
 <td>@Html.DisplayFor(x => item.StateAbbr)</td>
 <td>@Html.DisplayFor(x => item.StateRegion)</td><td class="text-nowrap"><a asp-action="Details" asp-route-StateId="@item.StateId">Detalles</a> · <a asp-action="Edit" asp-route-StateId="@item.StateId">Editar</a> · <a asp-action="Delete" asp-route-StateId="@item.StateId">Eliminar</a></td></tr>}</tbody></table></div>
 @if(!Model.Any()){<p>No hay registros. Puedes crear el primero.</p>}
-<partial name="_Pagination" />
 
 

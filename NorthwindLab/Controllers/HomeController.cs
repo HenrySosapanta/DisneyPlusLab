@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
@@ -8,19 +8,20 @@ public class HomeController(NorthwindContext context) : Controller
 {
     public async Task<IActionResult> Index()
     {
-        ViewBag.TotalCategories = await context.Categories.CountAsync();
-        ViewBag.TotalCustomers = await context.Customers.CountAsync();
-        ViewBag.TotalEmployees = await context.Employees.CountAsync();
-        ViewBag.TotalOrders = await context.Orders.CountAsync();
-        ViewBag.TotalProducts = await context.Products.CountAsync();
-        ViewBag.TotalRegions = await context.Regions.CountAsync();
-        ViewBag.TotalShippers = await context.Shippers.CountAsync();
-        ViewBag.TotalSuppliers = await context.Suppliers.CountAsync();
-        ViewBag.TotalTerritories = await context.Territories.CountAsync();
-        ViewBag.TotalUsStates = await context.UsStates.CountAsync();
-        ViewBag.TotalOrderDetails = await context.OrderDetails.CountAsync();
-        ViewBag.TotalEmployeeTerritories = await context.EmployeeTerritories.CountAsync();
-        return View();
+        var totals = new Dictionary<string, int>();
+        totals["TotalCategories"] = await context.Categories.CountAsync();
+        totals["TotalCustomers"] = await context.Customers.CountAsync();
+        totals["TotalEmployees"] = await context.Employees.CountAsync();
+        totals["TotalOrders"] = await context.Orders.CountAsync();
+        totals["TotalProducts"] = await context.Products.CountAsync();
+        totals["TotalRegions"] = await context.Regions.CountAsync();
+        totals["TotalShippers"] = await context.Shippers.CountAsync();
+        totals["TotalSuppliers"] = await context.Suppliers.CountAsync();
+        totals["TotalTerritories"] = await context.Territories.CountAsync();
+        totals["TotalUsStates"] = await context.UsStates.CountAsync();
+        totals["TotalOrderDetails"] = await context.OrderDetails.CountAsync();
+        totals["TotalEmployeeTerritories"] = await context.EmployeeTerritories.CountAsync();
+        return View(totals);
     }
     public IActionResult Privacy() => View();
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

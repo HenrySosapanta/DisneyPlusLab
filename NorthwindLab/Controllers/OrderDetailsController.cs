@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
@@ -15,13 +15,9 @@ public class OrderDetailsController(NorthwindContext context) : CrudController
         ViewData["OrderId"] = new SelectList(await _context.Orders.AsNoTracking().OrderBy(x => x.OrderId).ToListAsync(), "OrderId", "OrderId", row?.OrderId);
         await Task.CompletedTask;
     }
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index()
     {
-        var total = await _context.OrderDetails.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / 5.0));
-        page = Math.Clamp(page, 1, pages);
-        ViewBag.Total = total; ViewBag.Page = page; ViewBag.Pages = pages;
-        return View(await Query().AsNoTracking().OrderBy(x => x.OrderId).ThenBy(x => x.ProductId).Skip((page - 1) * 5).Take(5).ToListAsync());
+        return View(await Query().AsNoTracking().OrderBy(x => x.OrderId).ThenBy(x => x.ProductId).ToListAsync());
     }
     public async Task<IActionResult> Details(short OrderId, short ProductId)
     {

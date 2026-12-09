@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
@@ -15,13 +15,9 @@ public class EmployeeTerritoriesController(NorthwindContext context) : CrudContr
         ViewData["TerritoryId"] = new SelectList(await _context.Territories.AsNoTracking().OrderBy(x => x.TerritoryId).ToListAsync(), "TerritoryId", "TerritoryDescription", row?.TerritoryId);
         await Task.CompletedTask;
     }
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index()
     {
-        var total = await _context.EmployeeTerritories.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / 5.0));
-        page = Math.Clamp(page, 1, pages);
-        ViewBag.Total = total; ViewBag.Page = page; ViewBag.Pages = pages;
-        return View(await Query().AsNoTracking().OrderBy(x => x.EmployeeId).ThenBy(x => x.TerritoryId).Skip((page - 1) * 5).Take(5).ToListAsync());
+        return View(await Query().AsNoTracking().OrderBy(x => x.EmployeeId).ThenBy(x => x.TerritoryId).ToListAsync());
     }
     public async Task<IActionResult> Details(short EmployeeId, string TerritoryId)
     {
@@ -42,7 +38,7 @@ public class EmployeeTerritoriesController(NorthwindContext context) : CrudContr
     }
     public async Task<IActionResult> Edit(short EmployeeId, string TerritoryId)
     {
-        ViewBag.OriginalEmployeeId = EmployeeId; ViewBag.OriginalTerritoryId = TerritoryId;
+        ViewData["OriginalEmployeeId"] = EmployeeId; ViewData["OriginalTerritoryId"] = TerritoryId;
         var row = await _context.EmployeeTerritories.FirstOrDefaultAsync(x => x.EmployeeId == EmployeeId && x.TerritoryId == TerritoryId);
         if (row == null) return NotFound();
         await Lists(row); return View(row);
@@ -50,7 +46,7 @@ public class EmployeeTerritoriesController(NorthwindContext context) : CrudContr
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(short originalEmployeeId, string originalTerritoryId, [Bind("EmployeeId,TerritoryId")] EmployeeTerritory row)
     {
-        ViewBag.OriginalEmployeeId = originalEmployeeId; ViewBag.OriginalTerritoryId = originalTerritoryId;
+        ViewData["OriginalEmployeeId"] = originalEmployeeId; ViewData["OriginalTerritoryId"] = originalTerritoryId;
         var existing = await _context.EmployeeTerritories.FirstOrDefaultAsync(x => x.EmployeeId == originalEmployeeId && x.TerritoryId == originalTerritoryId);
         if (existing == null) return NotFound();
         if (ModelState.IsValid)

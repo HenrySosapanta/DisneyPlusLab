@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
-
+using Microsoft.AspNetCore.Identity;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("es-EC");
@@ -20,6 +20,20 @@ builder.Services.AddDbContext<NorthwindContext>(options =>
     )
 );
 
+// Después del registro existente de NorthwindContext y MVC:
+builder.Services.AddRazorPages();
+builder.Services.AddDbContext<ApplicationIdentityContext>(options =>
+    options.UseNpgsql(builder.Configuration
+        .GetConnectionString("NorthwindIdentity")));
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false; // clases 1 y 2
+})
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<ApplicationIdentityContext>();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,9 +44,16 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
-app.UseRouting();
+if (app.Environment.IsDevelopment())
+{
+    await NorthwindLab.Security.IdentitySeed.RunAsync(
+        app.Services, app.Configuration);
+}
 
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -42,7 +63,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
+app.MapRazorPages();
 app.Run();
 
 
