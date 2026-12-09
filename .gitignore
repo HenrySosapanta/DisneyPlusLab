@@ -12,3 +12,6 @@ output/
 tmp/
 
 .publish/
+
+# Restos de pruebas locales
+.tmp/
