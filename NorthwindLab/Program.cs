@@ -1,7 +1,9 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using NorthwindLab.Data;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using NorthwindLab.Services;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("es-EC");
@@ -28,11 +30,12 @@ builder.Services.AddDbContext<ApplicationIdentityContext>(options =>
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 {
-    options.SignIn.RequireConfirmedAccount = false; // clases 1 y 2
+    options.SignIn.RequireConfirmedAccount = true; // clases 1 y 2
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationIdentityContext>();
 
+builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
 
 var app = builder.Build();
 
