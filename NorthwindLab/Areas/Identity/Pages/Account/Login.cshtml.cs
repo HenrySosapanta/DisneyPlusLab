@@ -64,15 +64,15 @@ namespace NorthwindLab.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "Ingresa tu correo electrónico.")]
+            [EmailAddress(ErrorMessage = "Ingresa un correo electrónico válido.")]
             public string Email { get; set; }
 
             /// <summary>
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
+            [Required(ErrorMessage = "Ingresa tu contraseña.")]
             [DataType(DataType.Password)]
             public string Password { get; set; }
 
@@ -104,6 +104,7 @@ namespace NorthwindLab.Areas.Identity.Pages.Account
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            ReturnUrl = returnUrl;
 
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
@@ -128,7 +129,7 @@ namespace NorthwindLab.Areas.Identity.Pages.Account
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    ModelState.AddModelError(string.Empty, "No se pudo iniciar sesión. Verifica tus datos y que hayas confirmado tu correo.");
                     return Page();
                 }
             }

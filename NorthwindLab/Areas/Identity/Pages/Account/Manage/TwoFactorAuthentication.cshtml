@@ -12,6 +12,7 @@
     var consentFeature = HttpContext.Features.Get<ITrackingConsentFeature>();
     @if (consentFeature?.CanTrack ?? true)
     {
+        <p>Verificación en dos pasos <strong>@(Model.Is2faEnabled ? "activada" : "desactivada")</strong></p>
         @if (Model.Is2faEnabled)
         {
             if (Model.RecoveryCodesLeft == 0)
@@ -36,12 +37,6 @@
                 </div>
             }
 
-            if (Model.IsMachineRemembered)
-            {
-                <form method="post" style="display: inline-block">
-                    <button type="submit" class="btn btn-primary">Forget this browser</button>
-                </form>
-            }
             <a asp-page="./Disable2fa" class="btn btn-primary">Disable 2FA</a>
             <a asp-page="./GenerateRecoveryCodes" class="btn btn-primary">Reset recovery codes</a>
         }

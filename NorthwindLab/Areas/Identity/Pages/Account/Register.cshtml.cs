@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
@@ -18,6 +17,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using NorthwindLab.Services;
 
 namespace NorthwindLab.Areas.Identity.Pages.Account
 {
@@ -109,6 +109,7 @@ namespace NorthwindLab.Areas.Identity.Pages.Account
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
@@ -131,41 +132,7 @@ namespace NorthwindLab.Areas.Identity.Pages.Account
                         values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
                         protocol: Request.Scheme);
 
-                    var enlaceSeguro = HtmlEncoder.Default.Encode(callbackUrl);
-
-                    var html = $"""
-                    <!DOCTYPE html>
-                    <html lang="es">
-                    <body style="margin:0;padding:30px;background:#f3f6f4;font-family:Arial,sans-serif;">
-                      <div style="max-width:540px;margin:auto;background:white;border-radius:12px;overflow:hidden;">
-                        <div style="background:#10553D;color:white;padding:28px;text-align:center;">
-                          <h1 style="margin:0;">NORTHWIND</h1>
-                          <p>Seguridad de su cuenta</p>
-                        </div>
-                        <div style="padding:30px;">
-                          <h2>Confirme su correo electrónico</h2>
-                          <p>Gracias por registrarse en Northwind.</p>
-                          <p>Para activar su cuenta, confirme su dirección de correo electrónico.</p>
-                          <div style="text-align:center;margin:32px 0;">
-                            <a href="{enlaceSeguro}"
-                               style="background:#17734F;color:white;padding:14px 24px;border-radius:7px;text-decoration:none;display:inline-block;">
-                              Confirmar mi cuenta
-                            </a>
-                          </div>
-                          <p style="color:#666;font-size:13px;">Si no solicitó esta cuenta, ignore este mensaje.</p>
-                        </div>
-                        <div style="background:#edf3ef;padding:16px;text-align:center;color:#555;">
-                          Northwind | Notificación automática
-                        </div>
-                      </div>
-                    </body>
-                    </html>
-                    """;
-
-                    await _emailSender.SendEmailAsync(
-                        Input.Email,
-                        "Confirme su cuenta de Northwind",
-                        html);
+                    await EmailConfirmation.SendAsync(_emailSender, Input.Email, callbackUrl);
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {

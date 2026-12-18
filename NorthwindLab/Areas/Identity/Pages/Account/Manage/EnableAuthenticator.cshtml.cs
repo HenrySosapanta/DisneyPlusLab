@@ -124,7 +124,14 @@ namespace NorthwindLab.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            await _userManager.SetTwoFactorEnabledAsync(user, true);
+            var enableResult = await _userManager.SetTwoFactorEnabledAsync(user, true);
+            if (!enableResult.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, "No se pudo activar la verificación en dos pasos. Intenta de nuevo.");
+                await LoadSharedKeyAndQrCodeUriAsync(user);
+                return Page();
+            }
+
             var userId = await _userManager.GetUserIdAsync(user);
             _logger.LogInformation("User with ID '{UserId}' has enabled 2FA with an authenticator app.", userId);
 

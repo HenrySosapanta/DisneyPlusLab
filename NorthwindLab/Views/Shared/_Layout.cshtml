@@ -1,6 +1,7 @@
 ﻿@{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isLoginPage = ViewData["LoginPage"] is true;
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -40,9 +41,12 @@
             </div>
         </nav>
     </header>
-    <div class="shell page-shell">
-        <div class="workspace-label"><span>ESPACIO DE TRABAJO</span><span>Northwind / @ViewData["Title"]</span></div>
-        <main id="main-content" class="content-panel" tabindex="-1">@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> } @RenderBody()</main>
+    <div class="shell page-shell@(isLoginPage ? " login-shell" : "")">
+        @if (!isLoginPage)
+        {
+            <div class="workspace-label"><span>ESPACIO DE TRABAJO</span><span>Northwind / @ViewData["Title"]</span></div>
+        }
+        <main id="main-content" class="@(isLoginPage ? "login-main" : "content-panel")" tabindex="-1">@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> } @RenderBody()</main>
     </div>
     <footer class="app-footer shell"><span>Northwind Lab <span class="footer-divider">/</span> Gestión integral de Northwind</span><a asp-controller="Home" asp-action="Privacy">Privacidad</a></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
